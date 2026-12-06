@@ -55,8 +55,8 @@ export function PortfolioMotion() {
       if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); }
     }), { threshold: .1 });
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-    // Tool tiles stay visible without JS; only hide them for the pop-in once the observer is watching.
-    document.querySelectorAll<HTMLElement>('.toolkit-categories').forEach(el => { el.dataset.animate = ''; observer.observe(el); });
+    // Skill cards stay visible without JS; only hide them for the pop-in once the observer is watching.
+    document.querySelectorAll<HTMLElement>('.skills-grid').forEach(el => { el.dataset.animate = ''; observer.observe(el); });
     update();
     return () => { cancelAnimationFrame(frame); window.removeEventListener('scroll', schedule); window.removeEventListener('resize', schedule); reduced.removeEventListener('change', schedule); observer.disconnect(); careerResize.disconnect(); window.removeEventListener('resize', sizeCareerStack); reduced.removeEventListener('change', sizeCareerStack); };
   }, []);

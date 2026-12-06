@@ -69,43 +69,72 @@
 .services-cta:focus-visible{outline:3px solid #7c42b7;outline-offset:5px}
 @media(max-width:700px){.services-footer{margin-top:20px}.services-cta{width:100%;justify-content:space-between;padding:18px 22px}}
 
-/* Frosted tool tiles catch the purple light beneath them. */
-.tools-section{position:relative;isolation:isolate;background:#0b0b0d;padding-top:72px;padding-bottom:80px}
-.toolkit-heading{display:flex;align-items:center;justify-content:space-between;gap:28px}
-.toolkit-heading h2{display:flex;align-items:center;gap:20px;font-family:Anton,Impact,sans-serif;font-size:clamp(34px,3.5vw,48px);font-weight:400;line-height:1.15;letter-spacing:-.01em;margin:0;color:#f3f1ed}
-.toolkit-heading h2 span{font-family:Arial,Helvetica,sans-serif;font-size:.7em;font-weight:400;color:#b88aed}
-.toolkit-heading p{font-size:16px;line-height:1.6;color:#aaa6b1;max-width:330px;margin:0}
-.toolkit-categories{position:relative;isolation:isolate;display:grid;gap:34px;margin-top:44px}
-.toolkit-categories::before{content:'';position:absolute;inset:-48px -4% -48px;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,#a064ef4d 0%,#8747d63d 28%,#6832aa24 48%,#4522700d 64%,transparent 78%);filter:blur(24px)}
-.toolkit-category h3{display:flex;flex-direction:column;align-items:center;gap:10px;margin:0 0 18px;color:#d9d1e3;font-size:14px;font-weight:600;letter-spacing:.12em;line-height:1.4;text-transform:uppercase;text-align:center}
-.toolkit-category h3::after{content:'';width:24px;height:2px;border-radius:2px;background:#ad72ff}
-.toolkit-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;list-style:none;padding:0;margin:0 auto;max-width:1136px}
-.toolkit-tile{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;flex:0 1 216px;min-width:0;min-height:82px;padding:17px 16px;border:1px solid #dbc6ff4d;border-top-color:#f4eaff8c;border-left-color:#e4d0ff66;border-radius:12px;background:linear-gradient(125deg,#ffffff20,#d8c2fa0b 55%,#b684ef17),#21192f40;box-shadow:inset 0 1px 0 #ffffff26,inset 0 -1px 0 #ffffff0a,0 8px 24px #0003;-webkit-backdrop-filter:blur(18px) saturate(145%);backdrop-filter:blur(18px) saturate(145%);transition:transform .25s ease,border-color .25s ease,background-color .25s ease,box-shadow .25s ease}
-.toolkit-tile::before{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 15%,#ffffff17 35%,#ffffff03 51%,transparent 65%);transform:translateX(-35%);transition:transform .55s ease,opacity .3s ease;opacity:.6}
-.toolkit-tile>*{position:relative;z-index:1}
-.toolkit-tile img{width:44px;height:44px;object-fit:contain;flex-shrink:0}
-.toolkit-tile span{color:#f8f4ff;font-size:14px;font-weight:500;line-height:1.4;letter-spacing:-.01em;text-shadow:0 1px 8px #09050f80}
-.toolkit-tile img.toolkit-logo-contrast{filter:brightness(0) invert(1)}
-@media(hover:hover) and (pointer:fine){.toolkit-tile:hover{transform:translateY(-4px);border-color:#eee0ff9c;background-color:#6742884d;box-shadow:0 12px 30px #0004,0 0 22px #bc87f51c,inset 0 1px #ffffff4d}.toolkit-tile:hover::before{transform:translateX(35%);opacity:1}}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.toolkit-tile{background-color:#292132}}
-@media(max-width:1200px) and (min-width:601px){.toolkit-category:last-child .toolkit-grid{max-width:640px}}
-@media(max-width:700px){.tools-section{padding-top:48px;padding-bottom:52px}.toolkit-heading{display:block;text-align:center}.toolkit-heading h2{justify-content:center}.toolkit-heading p{font-size:16px;max-width:330px;margin:14px auto 0}.toolkit-categories{margin-top:36px;gap:30px}}
-@media(max-width:600px){.toolkit-grid{gap:12px}.toolkit-tile{flex-basis:calc(50% - 6px);gap:10px;padding:14px 12px;min-height:80px}.toolkit-tile img{width:36px;height:36px}.toolkit-category h3{letter-spacing:.08em}.toolkit-tile span{overflow-wrap:anywhere}}
-@media(prefers-reduced-motion:reduce){.toolkit-tile,.toolkit-tile::before{transition:none}.toolkit-tile:hover{transform:none}.toolkit-tile:hover::before{transform:translateX(-35%)}}
-/* Each tile carries the tool name with a one-line purpose beneath it. */
-.toolkit-grid{max-width:1260px}
-.toolkit-tile{flex-basis:min(240px,calc((100% - 56px) / 5));min-height:86px}
-@media(max-width:1100px) and (min-width:601px){.toolkit-tile{flex-basis:calc(50% - 7px)}.toolkit-grid{max-width:640px}}
-.toolkit-tile span{display:grid;gap:3px;min-width:0;color:#d4c8e3;font-size:13px;font-weight:400;line-height:1.4}
-.toolkit-tile b{color:#f8f4ff;font-size:15px;font-weight:600;letter-spacing:-.01em}
-@media(max-width:1200px) and (min-width:1101px){.toolkit-category:last-child .toolkit-grid{max-width:none}}
-@media(max-width:600px){.toolkit-tile{flex-basis:100%;min-height:72px}.toolkit-tile span{font-size:12px}.toolkit-tile b{font-size:14px}}
-/* Tiles pop in one after another once the section is on screen. */
+/* Portfolio: campaign cards with a coloured results panel on top. */
+.portfolio{margin-top:24px}
+.portfolio-intro{font-size:17px;line-height:1.65;color:#3d3c40;max-width:640px;margin:36px 0 0}
+.work-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:56px}
+.work-card{display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid #dcdad3;border-radius:6px;background:#f9f8f5}
+.tone-lime{--tone:#ddf47f}
+.tone-lavender{--tone:#dddcf3}
+.tone-peach{--tone:#f0d5c4}
+.work-top{display:flex;flex-direction:column;justify-content:space-between;gap:56px;min-height:208px;padding:30px 30px 28px;background:var(--tone)}
+.work-tag{font-size:11px;line-height:1.4;margin:0;color:#141416}
+.work-stats{display:grid;grid-template-columns:1fr 1fr;list-style:none;margin:0;padding:0}
+.work-stats li{display:flex;flex-direction:column;gap:12px;min-width:0}
+.work-stats li+li{padding-left:26px;border-left:1px solid #14141638}
+.work-stats strong{font-size:clamp(34px,3.3vw,44px);font-weight:400;letter-spacing:-.05em;line-height:1;color:#141416}
+.work-stats span{font-size:11px;line-height:1.45;color:#2b2a2e}
+.work-body{display:flex;flex-direction:column;flex:1;padding:30px}
+.work-body h3{font-size:clamp(21px,1.8vw,25px);font-weight:400;letter-spacing:-.03em;line-height:1.2;margin:0}
+.work-summary{font-size:14px;line-height:1.7;color:#636267;margin:12px 0 26px}
+.work-result{margin-top:auto;padding-top:22px;border-top:1px solid #dcdad3}
+.work-result p{font-size:13px;line-height:1.65;color:#4a494e;margin:0}
+.work-result .work-label{font-size:11px;font-weight:700;color:#141416;margin-bottom:8px}
+.portfolio-footnote{font-size:12px;line-height:1.7;color:#636267;max-width:760px;margin:32px 0 0}
+.portfolio-footnote b{color:#141416}
+@media(max-width:900px){.work-grid{grid-template-columns:1fr}}
+@media(max-width:700px){.portfolio{margin-top:16px}.portfolio-intro{font-size:15px;margin-top:24px}.work-grid{margin-top:36px;gap:16px}.work-top{min-height:0;gap:36px;padding:24px}.work-body{padding:24px}.work-stats li+li{padding-left:18px}.work-stats strong{font-size:32px}}
+
+/* Skills & tools: dark card grid. Each card flips to show where the skill was used. */
+.skills-section{background:#0b0b0d;color:#f3f1ed;border-radius:30px;margin-top:24px}
+.skills-head{margin-bottom:56px}
+.skills-head h2{font-size:clamp(40px,5.2vw,80px);font-weight:500;letter-spacing:-.055em;line-height:1.05;margin:0 0 18px}
+.skills-head p{font-size:17px;line-height:1.6;color:#aaa8ad;max-width:520px;margin:0}
+.skills-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:start}
+.skill-card{perspective:1800px;border-radius:16px}
+.skill-inner{display:grid;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.75,.2,1)}
+.skill-card.is-open .skill-inner{transform:rotateY(180deg)}
+.skill-face{grid-area:1/1;display:flex;flex-direction:column;min-width:0;padding:32px;border:1px solid #2e2c33;border-radius:16px;background:#141317;-webkit-backface-visibility:hidden;backface-visibility:hidden;transition:border-color .25s ease,box-shadow .25s ease}
+.skill-back{transform:rotateY(180deg)}
+.skill-card:hover .skill-face,.skill-card.is-open .skill-face{border-color:#5a4a70;box-shadow:0 12px 34px #0008,0 0 24px #ad72ff14}
+.skill-top{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.skill-icon{display:grid;place-items:center;width:52px;height:52px;border:1px solid #33303a;border-radius:12px;background:#1d1b22;color:#d7b9ff;flex-shrink:0}
+.skill-toggle{display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid #3a3641;border-radius:50%;background:#1d1b22;color:#d7b9ff;cursor:pointer;transition:transform .3s ease,background .2s ease,color .2s ease}
+.skill-toggle svg{transition:transform .3s ease}
+.skill-toggle:hover{background:#ad72ff;color:#0b0b0d;border-color:#ad72ff}
+.skill-toggle:focus-visible{outline:3px solid #ad72ff;outline-offset:4px}
+.skill-toggle-back svg{transform:rotate(180deg)}
+.skill-back-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.09em;color:#d7b9ff}
+.skill-card h3{font-size:clamp(22px,1.75vw,26px);font-weight:500;letter-spacing:-.03em;line-height:1.25;margin:28px 0 0}
+.skill-summary{font-size:15px;line-height:1.7;color:#aaa8ad;margin:12px 0 0}
+.skill-summary strong,.skill-points strong{color:#f3f1ed;font-weight:700}
+.skill-tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 8px;list-style:none;margin:auto 0 0;padding:28px 0 0}
+.skill-tools li{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;min-height:66px;text-align:center;font-size:11px;letter-spacing:.02em;line-height:1.3;color:#a9a3b3}
+.skill-tools img{width:28px;height:28px;object-fit:contain}
+.skill-back h3{margin-top:22px}
+.skill-points{margin:16px 0 0;padding-left:18px;color:#bcb8c4}
+.skill-points li{font-size:14px;line-height:1.7;margin-bottom:8px}
+.skill-points li:last-child{margin-bottom:0}
+.skill-points li::marker{color:#ad72ff}
+.skill-card img[src$="chatgpt.svg"],.skill-card img[src$="wordpress.svg"]{filter:brightness(0) invert(1)}
+@media(max-width:1100px){.skills-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.skill-face{padding:28px}}
+@media(max-width:700px){.skills-section{border-radius:22px;margin-top:16px}.skills-head{margin-bottom:32px}.skills-head p{font-size:15px}.skills-grid{grid-template-columns:1fr;gap:14px}.skill-face{padding:24px}.skill-card h3{margin-top:22px}.skill-tools li{min-height:0}}
+/* Cards rise in one after another once the section is on screen. */
 @media(prefers-reduced-motion:no-preference){
- .toolkit-categories[data-animate]:not(.is-visible) .toolkit-tile,.toolkit-categories[data-animate]:not(.is-visible) .toolkit-category h3{opacity:0}
- .toolkit-categories.is-visible .toolkit-tile{animation:tile-in .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 70ms)}
- .toolkit-categories.is-visible .toolkit-category h3{animation:tile-in .5s ease both}
+ .skills-grid[data-animate]:not(.is-visible) .skill-card{opacity:0}
+ .skills-grid.is-visible .skill-card{animation:tile-in .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 70ms)}
 }
+@media(prefers-reduced-motion:reduce){.skill-inner,.skill-face,.skill-toggle,.skill-toggle svg{transition:none}}
 @keyframes tile-in{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
 
 /* Frosted audience cards, with a shared image behind the glass. */
@@ -252,7 +281,5 @@
 .footer-top a:not(.footer-name):not(.back-top){min-height:44px}
 .email-link{display:inline-block;padding-block:12px}
 .back-top{min-width:44px;min-height:44px}
-@media(max-width:700px){.toolkit-tile span,.skill-line,.career-meta{font-size:13px}.career-meta>span:last-child{font-size:12px}}
+@media(max-width:700px){.skill-line,.career-meta{font-size:13px}.career-meta>span:last-child{font-size:12px}}
 
-/* Phones: tools sit two per row as logo + name; the one-line descriptions are desktop-only. */
-@media(max-width:600px){.toolkit-categories{gap:26px}.toolkit-grid{gap:10px}.toolkit-tile{flex-basis:calc(50% - 5px);min-height:60px;padding:12px;gap:10px}.toolkit-tile img{width:32px;height:32px}.toolkit-tile .toolkit-use{display:none}.toolkit-tile b{font-size:14px;line-height:1.25;overflow-wrap:normal}.toolkit-tile span{overflow-wrap:normal}}
