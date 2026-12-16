@@ -1,11 +1,13 @@
 export const linkedin = 'https://www.linkedin.com/in/bilal-muhazzin22/';
-// Set NEXT_PUBLIC_SITE_URL at build time to publish the same site under another address (e.g. GitHub Pages).
-export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://bilal-muhazzin.bilalmuhazzin0.chatgpt.site';
+// The live site is on GitHub Pages. Set NEXT_PUBLIC_SITE_URL at build time to publish under another address.
+export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://bilalmuhazzin22.github.io').replace(/\/$/, '');
 export const email = 'bilalmuhazzin650@gmail.com';
+export const phone = { display: '+91 70192 28564', href: 'tel:+917019228564', schema: '+91-7019228564' };
+export const lastUpdated = { iso: '2026-12-16', label: 'December 2026' };
 export const experiences = [
   {
     company: 'Komquest Solutions', role: 'Digital Marketing Specialist', type: 'Full-time', start: 'Jul 2026', end: 'Present', current: true,
-    summary: 'Manage SEO, paid advertising and content planning for client accounts across multiple industries.',
+    summary: 'Handle keyword research, on-page SEO, Google Ads and Meta Ads campaigns, and content calendars for client accounts across multiple industries.',
     points: [
       'Research keywords and optimise on-page content to support organic search visibility.',
       'Plan and manage Google Ads and Meta Ads campaigns, including audience targeting, keyword selection, budgets and performance optimisation.',
@@ -25,7 +27,7 @@ export const experiences = [
   },
   {
     company: 'Bluebird Data Solutions Pvt. Ltd.', role: 'Digital Marketing Executive', type: 'Freelance', start: 'May 2026', end: 'Jul 2026', current: false,
-    summary: 'Handled digital marketing for a BPO and accounting services firm working with startups and small and medium-sized businesses.',
+    summary: 'Planned Instagram content, set up Meta Ads and worked on website SEO for a BPO and accounting services firm that serves startups and small businesses.',
     points: [
       'Planned Instagram content and publishing calendars, and set up and optimised Meta Ads campaigns.',
       'Worked on SEO improvements for the company website, bbdsacc.com.',
@@ -45,7 +47,7 @@ export const experiences = [
   },
   {
     company: 'Nexus Select Trust', role: 'Marketing Intern', type: 'Internship', start: 'Jun 2024', end: 'Aug 2024', current: false,
-    summary: 'Completed a marketing internship in Mangaluru with exposure to product marketing and marketing management.',
+    summary: 'Completed a marketing internship in Mangaluru covering product marketing and marketing management.',
     points: [], skills: ['Product marketing', 'Marketing management']
   }
 ];

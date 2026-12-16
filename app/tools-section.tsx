@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
-import { FileSpreadsheet, Globe, Megaphone, Search, Share2, Sparkles, type LucideIcon } from 'lucide-react';
+import { Bot, FileSpreadsheet, Globe, Megaphone, Search, Share2, type LucideIcon } from 'lucide-react';
+import { SwipeRow } from './swipe-row';
 
 type Tool = { name: string; logo: string };
 type Skill = {
@@ -14,65 +15,65 @@ type Skill = {
 
 const skills: Skill[] = [
   {
-    id: 'paid', title: 'Paid Advertising', icon: Megaphone,
-    summary: <>Plan and manage <strong>Google Ads</strong> and <strong>Meta Ads</strong> campaigns for client accounts, from audience targeting and keyword selection to <strong>budgets</strong> and ongoing optimisation.</>,
+    id: 'paid', title: 'Paid advertising', icon: Megaphone,
+    summary: <>Plan and manage Google Ads and Meta Ads campaigns for client accounts, from audience targeting and keyword selection to budgets and ongoing optimisation.</>,
     tools: [{ name: 'Google Ads', logo: 'google-ads.svg' }, { name: 'Meta Ads', logo: 'meta.svg' }],
     points: [
-      <>Set up and optimise <strong>Google Ads</strong> and <strong>Meta Ads</strong> campaigns across client accounts at Komquest Solutions.</>,
-      <>Ran Facebook and Instagram <strong>lead-generation campaigns</strong> for OnePlanet360, reaching a <strong>₹27.91 cost per WhatsApp lead</strong>.</>,
+      <>Ran Performance Max campaigns for two retailers in Saudi Arabia. At one, weekly direction requests and calls went from 77 in the launch week to 170 in the best week.</>,
+      <>Ran Facebook and Instagram lead-generation campaigns for OnePlanet360, reaching a <strong>₹27.91 cost per WhatsApp lead</strong>.</>,
       <>Set up and optimised Meta Ads for Bluebird Data Solutions, including a programme campaign for students in Karnataka and Kerala.</>,
     ],
   },
   {
-    id: 'seo', title: 'SEO & Local Search', icon: Search,
-    summary: <><strong>Keyword research</strong>, on-page optimisation and <strong>local SEO</strong> for educational and commercial clients in India and the Gulf region.</>,
+    id: 'seo', title: 'SEO & local search', icon: Search,
+    summary: <>Keyword research, on-page optimisation and local SEO for educational and commercial clients in India and the Gulf region.</>,
     tools: [
       { name: 'Search Console', logo: 'search-console.svg' }, { name: 'Semrush', logo: 'semrush.svg' },
       { name: 'Ubersuggest', logo: 'ubersuggest.svg' }, { name: 'Business Profile', logo: 'google-business.svg' },
     ],
     points: [
-      <>Research keywords and optimise on-page content to support <strong>organic search visibility</strong>.</>,
-      <>Kept business names, addresses and phone numbers consistent across <strong>local listings</strong>.</>,
-      <>Managed directory submissions, profile creation and content distribution for <strong>off-page SEO</strong> campaigns.</>,
+      <>Research keywords and optimise on-page content to support organic search visibility.</>,
+      <>Kept business names, addresses and phone numbers consistent across local listings.</>,
+      <>Managed directory submissions, profile creation and content distribution for off-page SEO campaigns.</>,
     ],
   },
   {
-    id: 'reporting', title: 'Analytics & Reporting', icon: FileSpreadsheet,
-    summary: <>Track <strong>lead costs</strong>, campaign results and <strong>performance trends</strong>, and turn the numbers into clear reports that guide the next budget decision.</>,
+    id: 'reporting', title: 'Analytics & reporting', icon: FileSpreadsheet,
+    summary: <>Track lead costs, campaign results and performance trends, and adjust budgets based on what the numbers show.</>,
     tools: [{ name: 'Excel', logo: 'excel.svg' }, { name: 'Google Sheets', logo: 'google-sheets.svg' }, { name: 'GA4', logo: 'google-analytics.svg' }],
     points: [
-      <>Tracked lead costs for OnePlanet360’s Facebook and Instagram campaigns, reaching a <strong>₹27.91 cost per WhatsApp lead</strong>.</>,
-      <>Keep campaign numbers organised in <strong>Excel</strong> and <strong>Google Sheets</strong> so results are easy to compare over time.</>,
-      <>Use <strong>GA4</strong> to follow website traffic from ads and search.</>,
-      <>Trained in <strong>performance tracking</strong> and <strong>A/B testing</strong> of ad creatives through upGrad.</>,
+      <>Compared Arabic and English Performance Max ads: the Arabic ads drove 135 customer actions against 69 in the first 12 days.</>,
+      <>Keep campaign numbers organised in Excel and Google Sheets so results are easy to compare over time.</>,
+      <>Use GA4 to follow website traffic from ads and search.</>,
+      <>Trained in performance tracking and A/B testing of ad creatives through upGrad.</>,
     ],
   },
   {
-    id: 'social', title: 'Social Media & Content', icon: Share2,
-    summary: <><strong>Content calendars</strong>, social copy and branded creatives across <strong>Instagram, Facebook and LinkedIn</strong>.</>,
+    id: 'social', title: 'Social media & content', icon: Share2,
+    summary: <>Content calendars, social copy and branded creatives across Instagram, Facebook and LinkedIn.</>,
     tools: [{ name: 'Canva', logo: 'canva.svg' }, { name: 'Adobe Express', logo: 'adobe-express.png' }],
     points: [
-      <>Coordinate <strong>content calendars</strong> and social media publishing across client accounts.</>,
-      <>Create <strong>advertising assets</strong> with Adobe Express and AI tools for Instagram, Facebook and LinkedIn.</>,
-      <>Produced branded post templates and promotional flyers in <strong>Canva</strong>.</>,
+      <>Coordinate content calendars and social media publishing across client accounts.</>,
+      <>Create advertising assets with Adobe Express and AI tools for Instagram, Facebook and LinkedIn.</>,
+      <>Produced branded post templates and promotional flyers in Canva.</>,
     ],
   },
   {
-    id: 'web', title: 'Website & Publishing', icon: Globe,
-    summary: <><strong>Website SEO</strong> improvements and <strong>search-optimised articles</strong> published across blogging platforms.</>,
+    id: 'web', title: 'Website & publishing', icon: Globe,
+    summary: <>Website SEO improvements and search-optimised articles published across blogging platforms.</>,
     tools: [{ name: 'WordPress', logo: 'wordpress.svg' }, { name: 'Blogger', logo: 'blogger.svg' }],
     points: [
-      <>Worked on SEO improvements for the company website, <strong>bbdsacc.com</strong>.</>,
-      <>Wrote and published search-optimised articles on <strong>Blogger, WriteUpCafe and LiveJournal</strong>.</>,
+      <>Worked on SEO improvements for the company website, bbdsacc.com.</>,
+      <>Wrote and published search-optimised articles on Blogger, WriteUpCafe and LiveJournal.</>,
     ],
   },
   {
-    id: 'ai', title: 'AI Tool & Workflow', icon: Sparkles,
-    summary: <>Use <strong>AI tools</strong> to speed up everyday work, from <strong>blog outlines</strong> and content drafts to <strong>ad creatives</strong> and image alt text.</>,
+    id: 'ai', title: 'AI tool & workflow', icon: Bot,
+    summary: <>Use AI tools to speed up everyday work, from blog outlines and content drafts to ad creatives and image alt text.</>,
     tools: [{ name: 'ChatGPT', logo: 'chatgpt.svg' }, { name: 'Claude', logo: 'claude.svg' }, { name: 'Gemini', logo: 'gemini.png' }],
     points: [
-      <>Use <strong>ChatGPT</strong>, <strong>Claude</strong> and <strong>Gemini</strong> for blog outlines, content creation and descriptive image alt text.</>,
-      <>Use <strong>AI tools</strong> to produce ad creatives for Instagram, Facebook and LinkedIn faster.</>,
+      <>Use ChatGPT, Claude and Gemini for blog outlines, content creation and descriptive image alt text.</>,
+      <>Use AI tools to produce ad creatives for Instagram, Facebook and LinkedIn faster.</>,
     ],
   },
 ];
@@ -128,7 +129,7 @@ function SkillCard({ skill, index }: { skill: Skill; index: number }) {
 }
 
 export function ToolsSection() {
-  const gridRef = useRef<HTMLDivElement>(null);
+  const gridRef = useRef<HTMLElement>(null);
   // Give every card the height of the tallest one (front or back), so tool rows
   // line up and flipping a card never changes the layout.
   useEffect(() => {
@@ -155,13 +156,13 @@ export function ToolsSection() {
     return () => { cancelAnimationFrame(frame); resize.disconnect(); };
   }, []);
   return <section className="skills-section section" id="tools" aria-labelledby="tools-title">
-    <div className="section-kicker"><span>What I bring to a team</span><span>Flip a card for examples ↘</span></div>
+    <div className="section-kicker"><span>{skills.length} skill areas</span><span>{skills.reduce((total, skill) => total + skill.tools.length, 0)} tools</span></div>
     <div className="skills-head">
       <h2 id="tools-title">Skills &amp; tools</h2>
-      <p>What I do for a team, the tools I use, and where I’ve put each skill to work.</p>
+      <p>The work I do, the tools I use for it, and where I’ve used each skill. Flip a card to see examples.</p>
     </div>
-    <div className="skills-grid" ref={gridRef}>
+    <SwipeRow className="skills-grid" rowRef={gridRef} label="Skills and tools" itemLabel="skill">
       {skills.map((skill, index) => <SkillCard skill={skill} index={index} key={skill.id} />)}
-    </div>
+    </SwipeRow>
   </section>;
 }
