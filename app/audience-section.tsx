@@ -2,9 +2,9 @@ import { Store, Rocket, Network, Handshake } from 'lucide-react';
 
 const audiences = [
   { title: 'Local businesses', description: 'Improve search visibility and attract enquiries from nearby customers.', Icon: Store },
-  { title: 'Startups & small businesses', description: 'Build an online presence through content and targeted campaigns.', Icon: Rocket },
+  { title: 'Startups & small businesses', description: 'Content calendars, Meta Ads and website SEO, like the work I did for an accounting services firm.', Icon: Rocket },
   { title: 'Marketing agencies', description: 'Support client accounts with SEO, paid ads, and social media execution.', Icon: Network },
-  { title: 'Service-based brands', description: 'Reach potential customers through Google Ads, Meta Ads, and lead-generation campaigns.', Icon: Handshake },
+  { title: 'Service-based brands', description: 'Get enquiries on WhatsApp and Messenger through Facebook and Instagram chat campaigns.', Icon: Handshake },
 ];
 
 export function AudienceSection() {

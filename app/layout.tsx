@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { siteUrl } from './profile';
 import './globals.css';
 const title = 'Bilal Muhazzin | Digital Marketing Specialist in Mangaluru';
-const description = 'Digital Marketing Specialist at Komquest Solutions in Mangaluru. Explore Bilal Muhazzin’s SEO, Google Ads, Meta Ads and social media experience.';
+const description = 'Bilal Muhazzin is a digital marketing specialist in Mangaluru, India, running SEO, local SEO, Google Ads and Meta Ads campaigns for local businesses.';
 // Optional, set at build time. Leave unset to ship without analytics or a Search Console tag.
 const gaId = process.env.NEXT_PUBLIC_GA_ID;
 const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;

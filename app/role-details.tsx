@@ -4,7 +4,7 @@ export function RoleDetails({ points, role, initiallyOpen = false }: { points: s
   return <Accordion className="role-details" defaultValue={initiallyOpen ? ['details'] : []}>
     <AccordionItem value="details">
       <AccordionTrigger aria-label={`Responsibilities for ${role}`} className="role-details-trigger">Responsibilities</AccordionTrigger>
-      <AccordionContent keepMounted><ul className="responsibilities">{points.map(point => <li key={point}>{point}</li>)}</ul></AccordionContent>
+      <AccordionContent keepMounted hiddenUntilFound><ul className="responsibilities">{points.map(point => <li key={point}>{point}</li>)}</ul></AccordionContent>
     </AccordionItem>
   </Accordion>;
 }

@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
+import { Copy } from 'lucide-react';
 
 export function PortfolioMotion() {
   useEffect(() => {
@@ -25,9 +26,23 @@ export function PortfolioMotion() {
     reduced.addEventListener('change', sizeCareerStack);
     sizeCareerStack();
     const navigation = Array.from(document.querySelectorAll<HTMLAnchorElement>('nav a[href^="#"]')).map(link => ({ link, section: document.querySelector<HTMLElement>(link.hash) }));
+    const header = document.querySelector<HTMLElement>('.header');
+    let lastY = scrollY;
+    // Slide the header away while reading down the page and bring it back on any scroll up.
+    const updateHeader = () => {
+      if (!header) return;
+      const y = scrollY;
+      header.toggleAttribute('data-scrolled', y > 8);
+      if (y < 320) { header.removeAttribute('data-hidden'); lastY = y; return; }
+      const delta = y - lastY;
+      if (Math.abs(delta) < 8) return;
+      header.toggleAttribute('data-hidden', delta > 0);
+      lastY = y;
+    };
     let frame = 0;
     const update = () => {
       frame = 0;
+      updateHeader();
       const h = document.documentElement.scrollHeight - innerHeight;
       if (progress) progress.style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`;
       let active = '';
@@ -112,7 +127,7 @@ export function AvatarStage() {
   }, []);
 
   function greet() {
-    const greetings = ['Hey, I’m Bilal. Nice to meet you!', 'A little personality. A lot of curiosity.', 'Have a project in mind? Let’s talk.'];
+    const greetings = ['Hey, I’m Bilal. Nice to meet you!', 'I work on SEO, Google Ads and Meta Ads.', 'Have a project in mind? Let’s talk.'];
     const index = tapCount.current++ % greetings.length;
     setMessage(greetings[index]);
     if (timer.current) clearTimeout(timer.current);
@@ -128,10 +143,9 @@ export function AvatarStage() {
     }
   }
   return <div className="avatar-track"><button ref={stage} className="avatar-stage" aria-label="Say hello to Bilal’s character" onClick={greet}>
-    <span className="avatar-orbit" aria-hidden="true" />
     <span className="avatar-float"><span className="avatar-reaction" ref={reaction}><img src="/bilal-character-transparent.webp" srcSet="/bilal-character-transparent-800.webp 800w, /bilal-character-transparent.webp 1254w" sizes="(max-width: 700px) 100vw, 45vw" alt="Bilal’s stylized cartoon character with swept dark hair, relaxed eyes, a moustache and goatee" width="1254" height="1254" fetchPriority="high" decoding="async" draggable={false} /></span></span>
     <span className={`hello-bubble ${message ? 'show' : ''}`} aria-live="polite" aria-atomic="true">{message}</span>
-  </button><span className="avatar-caption">A little curiosity goes a long way.<span className="pointer-hint">Move your cursor · Click to say hello</span><span className="touch-hint">Tap to say hello</span></span></div>;
+  </button></div>;
 }
 
 export function CopyEmail({ email }: { email: string }) {
@@ -140,8 +154,8 @@ export function CopyEmail({ email }: { email: string }) {
   useEffect(() => () => { if (resetTimer.current) clearTimeout(resetTimer.current); }, []);
   return <button className="copy-email" onClick={async () => {
     if (resetTimer.current) clearTimeout(resetTimer.current);
-    try { await navigator.clipboard.writeText(email); setStatus('Copied!'); }
+    try { await navigator.clipboard.writeText(email); setStatus('Copied'); }
     catch { setStatus('Select the email address to copy'); }
     resetTimer.current = setTimeout(() => setStatus('Copy email'), 4000);
-  }}><span aria-live="polite">{status}</span><span aria-hidden="true">↗</span></button>;
+  }}><span aria-live="polite">{status}</span><Copy size={16} strokeWidth={1.75} aria-hidden="true" /></button>;
 }
